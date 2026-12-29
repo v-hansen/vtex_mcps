@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/shared",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Shared utilities for VTEX MCP servers — HTTP client, auth, validation, error handling, and server factory",
   "type": "module",
   "main": "dist/index.js",

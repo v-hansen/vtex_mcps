@@ -150,6 +150,13 @@ function buildHandlerCode(operation: ParsedOperation): string {
   if (hasQueryParams) {
     configParts.push('params: queryParams');
   }
+  if (operation.serverUrl) {
+    configParts.push('baseURL: ' + JSON.stringify(operation.serverUrl));
+  }
+  if (hasBody && method === 'delete') {
+    // axios.delete has no body argument
+    configParts.push('data: params.body');
+  }
   const configStr = configParts.length > 0 ? ', { ' + configParts.join(', ') + ' }' : '';
 
   if (hasBody && (method === 'post' || method === 'put' || method === 'patch')) {
@@ -170,9 +177,9 @@ function buildHandlerCode(operation: ParsedOperation): string {
     lines.push(errorHandlers);
   }
   lines.push(
-    '    const message = error.response?.data?.message ?? error.message ?? "Unknown error";',
+    '    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";',
   );
-  lines.push('    const status = error.response?.status ?? 500;');
+  lines.push('    const status = error.statusCode ?? error.response?.status ?? 500;');
   lines.push('    return {');
   lines.push(
     '      content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],',
@@ -185,6 +192,19 @@ function buildHandlerCode(operation: ParsedOperation): string {
   return lines.join('\n');
 }
 
+// --- Unique Names ---
+
+/** Some specs repeat an operationId. Adds a suffix so that every tool can be called. */
+export function ensureUniqueNames(tools: GeneratedTool[]): GeneratedTool[] {
+  const used = new Set<string>();
+  return tools.map((tool) => {
+    let name = tool.name;
+    for (let i = 2; used.has(name); i++) name = `${tool.name}_${i}`;
+    used.add(name);
+    return { ...tool, name };
+  });
+}
+
 // --- Main Export ---
 
 /**
@@ -194,7 +214,8 @@ function buildHandlerCode(operation: ParsedOperation): string {
 export function operationToTool(operation: ParsedOperation, apiGroupPrefix: string): GeneratedTool {
   const snakePrefix = toSnakeCase(apiGroupPrefix);
   const snakeOpId = toSnakeCase(operation.operationId);
-  const name = snakePrefix + '_' + snakeOpId;
+  // Some MCP clients only accept letters, digits, "_" and "-" in tool names
+  const name = (snakePrefix + '_' + snakeOpId).replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/_+$/, '');
 
   const summary = operation.summary || operation.operationId;
   const description = summary + '\n' + operation.method + ' ' + operation.path;

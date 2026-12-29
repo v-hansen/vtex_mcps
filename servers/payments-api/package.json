@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/payments-api",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP server for VTEX Payments Api",
   "type": "module",
   "main": "dist/index.js",

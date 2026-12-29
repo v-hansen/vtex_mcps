@@ -11,7 +11,7 @@ const { values } = parseArgs({
 });
 
 const config = loadConfig();
-const httpClient = createHttpClient(config);
+const httpClient = createHttpClient(config, { serverUrl: "https://api.vtextracking.com/receiver" });
 const server = createMcpServer({
   name: "vtex-tracking-api-mcp",
   version: "1.0.0",

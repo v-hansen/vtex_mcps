@@ -16,8 +16,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -51,8 +51,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url, { params: queryParams });
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -72,8 +72,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.post(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -101,8 +101,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url, { params: queryParams });
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -122,8 +122,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -141,8 +141,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -163,8 +163,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -193,8 +193,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.post(url, { params: queryParams });
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -214,8 +214,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -236,8 +236,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.patch(url, params.body);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -275,8 +275,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url, { params: queryParams });
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -288,7 +288,7 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
       name: "subscriptions_post_api_rns_pub_subscriptions",
       description: "Create subscription\nPOST /api/rns/pub/subscriptions",
       inputSchema: z.object({
-  body: z.object({ customerEmail: z.string(), title: z.string().optional(), status: z.enum(["ACTIVE", "PAUSED", "CANCELED", "EXPIRED", "MISSING"]).optional(), nextPurchaseDate: z.string().optional(), catalogAttachment: z.string().optional(), plan: z.object({ id: z.string(), frequency: z.object({ periodicity: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]), interval: z.number().int() }), validity: z.object({ begin: z.string().optional(), end: z.string().optional() }).optional(), purchaseDay: z.string().optional() }), shippingAddress: z.object({ addressId: z.string(), addressType: z.enum(["residential", "pickup"]) }), purchaseSettings: z.object({ paymentMethod: z.object({ paymentAccountId: z.string(), paymentSystem: z.string(), installments: z.number().int().optional(), paymentSystemName: z.string().optional(), paymentSystemGroup: z.string().optional() }), currencyCode: z.string().optional(), selectedSla: z.string().optional(), salesChannel: z.string(), seller: z.string().optional() }), items: z.array(z.object({ skuId: z.string(), quantity: z.number().int(), manualPrice: z.number().optional(), attachments: z.array(z.object({ name: z.string(), content: z.object({}) })).optional() })) }).optional()
+  body: z.object({ customerEmail: z.string(), title: z.string().optional(), status: z.enum(["ACTIVE", "PAUSED", "CANCELED", "EXPIRED", "MISSING"]).optional(), nextPurchaseDate: z.string().optional(), catalogAttachment: z.string().optional(), plan: z.object({ id: z.string(), frequency: z.object({ periodicity: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]), interval: z.number().int() }), validity: z.object({ begin: z.string().optional(), end: z.string().optional() }).optional(), purchaseDay: z.string().optional() }), shippingAddress: z.object({ addressId: z.string(), addressType: z.enum(["residential", "pickup"]) }), purchaseSettings: z.object({ paymentMethod: z.object({ paymentAccountId: z.string(), paymentSystem: z.string(), installments: z.number().int().optional(), paymentSystemName: z.string().optional(), paymentSystemGroup: z.string().optional() }), currencyCode: z.string().optional(), selectedSla: z.string().optional(), salesChannel: z.string(), seller: z.string().optional() }), items: z.array(z.object({ skuId: z.string(), quantity: z.number().int(), manualPrice: z.number().optional(), attachments: z.array(z.object({ name: z.string(), content: z.object({}).passthrough() })).optional() })) }).optional()
 }),
       handler: async (params) => {
   try {
@@ -296,8 +296,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.post(url, params.body);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -318,8 +318,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.delete(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -341,8 +341,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.patch(url, params.body);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -363,8 +363,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.post(url, params.body);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -384,8 +384,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.post(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -397,7 +397,7 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
       name: "subscriptions_post_api_rns_pub_subscriptions_simulate",
       description: "Calculate the current prices for the provided subscription template\nPOST /api/rns/pub/subscriptions/simulate",
       inputSchema: z.object({
-  body: z.object({ customerEmail: z.string(), title: z.string().optional(), status: z.enum(["ACTIVE", "PAUSED", "CANCELED", "EXPIRED", "MISSING"]).optional(), nextPurchaseDate: z.string().optional(), catalogAttachment: z.string().optional(), plan: z.object({ id: z.string(), frequency: z.object({ periodicity: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]), interval: z.number().int() }), validity: z.object({ begin: z.string().optional(), end: z.string().optional() }).optional(), purchaseDay: z.string().optional() }), shippingAddress: z.object({ addressId: z.string(), addressType: z.enum(["residential", "pickup"]) }), purchaseSettings: z.object({ paymentMethod: z.object({ paymentAccountId: z.string(), paymentSystem: z.string(), installments: z.number().int().optional(), paymentSystemName: z.string().optional(), paymentSystemGroup: z.string().optional() }), currencyCode: z.string().optional(), selectedSla: z.string().optional(), salesChannel: z.string(), seller: z.string().optional() }), items: z.array(z.object({ skuId: z.string(), quantity: z.number().int(), manualPrice: z.number().optional(), attachments: z.array(z.object({ name: z.string(), content: z.object({}) })).optional() })) }).optional()
+  body: z.object({ customerEmail: z.string(), title: z.string().optional(), status: z.enum(["ACTIVE", "PAUSED", "CANCELED", "EXPIRED", "MISSING"]).optional(), nextPurchaseDate: z.string().optional(), catalogAttachment: z.string().optional(), plan: z.object({ id: z.string(), frequency: z.object({ periodicity: z.enum(["DAILY", "WEEKLY", "MONTHLY", "YEARLY"]), interval: z.number().int() }), validity: z.object({ begin: z.string().optional(), end: z.string().optional() }).optional(), purchaseDay: z.string().optional() }), shippingAddress: z.object({ addressId: z.string(), addressType: z.enum(["residential", "pickup"]) }), purchaseSettings: z.object({ paymentMethod: z.object({ paymentAccountId: z.string(), paymentSystem: z.string(), installments: z.number().int().optional(), paymentSystemName: z.string().optional(), paymentSystemGroup: z.string().optional() }), currencyCode: z.string().optional(), selectedSla: z.string().optional(), salesChannel: z.string(), seller: z.string().optional() }), items: z.array(z.object({ skuId: z.string(), quantity: z.number().int(), manualPrice: z.number().optional(), attachments: z.array(z.object({ name: z.string(), content: z.object({}).passthrough() })).optional() })) }).optional()
 }),
       handler: async (params) => {
   try {
@@ -405,8 +405,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.post(url, params.body);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -426,8 +426,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -445,8 +445,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -466,8 +466,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.post(url, params.body);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,

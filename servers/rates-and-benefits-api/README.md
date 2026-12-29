@@ -77,7 +77,7 @@ This server exposes 31 tool(s):
 - **rates-and-benefits_pricebycontext** — Get price by context
 - **rates-and-benefits_pricebysku_idandtrade_policy** — Get price by SKU ID and trade policy
 - **rates-and-benefits_saveprice** — Save price
-- **rates-and-benefits_calculatediscountsandtaxes(bundles)** — Calculate discounts and taxes bundles
+- **rates-and-benefits_calculatediscountsandtaxes_bundles** — Calculate discounts and taxes bundles
 - **rates-and-benefits_getcampaignconfiguration** — Get campaign audience configuration
 - **rates-and-benefits_getcampaignaudiences** — Get all campaign audiences
 - **rates-and-benefits_setcampaignconfiguration** — Create campaign audience

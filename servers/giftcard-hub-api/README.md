@@ -52,7 +52,7 @@ This server exposes 15 tool(s):
 
 - **gift-card-hub_list_all_gift_card_providers** — List all gift card providers
 - **gift-card-hub_get_gift_card_providerby_id** — Get a gift card provider by ID
-- **gift-card-hub_create/update_gift_card_providerby_id** — Create or update a gift card provider by ID
+- **gift-card-hub_create_update_gift_card_providerby_id** — Create or update a gift card provider by ID
 - **gift-card-hub_delete_gift_card_providerby_id** — Delete a gift card provider by ID
 - **gift-card-hub_create_gift_cardin_gift_card_provider** — Create a gift card at a gift card provider
 - **gift-card-hub_get_gift_cardfrom_gift_card_provider** — Get a gift card from a gift card provider

@@ -2,7 +2,7 @@ import { createMcpServer, loadConfig, createHttpClient } from "@vtex-mcp/shared"
 import { tools } from "./tools.js";
 
 const config = loadConfig();
-const httpClient = createHttpClient(config);
+const httpClient = createHttpClient(config, { serverUrl: "https://{accountName}.myvtex.com" });
 
 export const server = createMcpServer({
   name: "vtex-headless-cms-api-mcp",

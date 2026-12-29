@@ -55,18 +55,18 @@ This server exposes 55 tool(s):
 - **warehouse_put_api_logistics_pvt_shipping_policies_by_id** — Update shipping policy by ID
 - **warehouse_get_api_logistics_pvt_shipping_policies** — List shipping policies
 - **warehouse_post_api_logistics_pvt_shipping_policies** — Create shipping policy
-- **warehouse_create/update_freight_values** — Create or update freight values
+- **warehouse_create_update_freight_values** — Create or update freight values
 - **warehouse_freight_values** — List freight values
 - **warehouse_retrieve_blocked_delivery_windows** — Retrieve blocked delivery windows
 - **warehouse_add_blocked_delivery_windows** — Add blocked delivery windows
 - **warehouse_remove_blocked_delivery_windows** — Remove blocked delivery windows
-- **warehouse_create/update_dock** — Create or update dock
+- **warehouse_create_update_dock** — Create or update dock
 - **warehouse_all_docks** — List all docks
 - **warehouse_dock_by_id** — List dock by ID
 - **warehouse_dock** — Delete dock
 - **warehouse_activate_dock** — Activate dock
 - **warehouse_deactivate_dock** — Deactivate dock
-- **warehouse_create/update_warehouse** — Create or update warehouse
+- **warehouse_create_update_warehouse** — Create or update warehouse
 - **warehouse_all_warehouses** — List all warehouses
 - **warehouse_warehouse_by_id** — List warehouse by ID
 - **warehouse_remove_warehouse** — Remove warehouse
@@ -83,7 +83,7 @@ This server exposes 55 tool(s):
 - **warehouse_get_supply_lots** — List supply lots
 - **warehouse_save_supply_lot** — Save supply lot
 - **warehouse_transfer_supply_lot** — Transfer supply lot
-- **warehouse_create/update_holiday** — Create or update holiday
+- **warehouse_create_update_holiday** — Create or update holiday
 - **warehouse_holiday_by_id** — List holiday by ID
 - **warehouse_holiday** — Delete holiday
 - **warehouse_all_holidays** — List all holidays

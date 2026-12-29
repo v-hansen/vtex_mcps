@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/generator",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Code generator that produces MCP server packages from VTEX OpenAPI specifications",
   "type": "module",
   "main": "dist/index.js",

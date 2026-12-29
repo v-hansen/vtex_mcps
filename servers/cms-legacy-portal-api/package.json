@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/cms-legacy-portal-api",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "MCP server for VTEX Cms Legacy Portal Api",
   "type": "module",
   "main": "dist/index.js",

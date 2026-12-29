@@ -67,7 +67,7 @@ This server exposes 25 tool(s):
 - **customer-credit_decreasebalanceofanaccount** — Decrease balance of an account
 - **customer-credit_createor_update_settlement** — Create or update settlement
 - **customer-credit_createa_pre_authorization** — Create a pre-authorization
-- **customer-credit_createa_pre_authorization(usingid)** — Update a pre-authorization
+- **customer-credit_createa_pre_authorization_usingid** — Update a pre-authorization
 - **customer-credit_cancela_pre_authorization** — Cancel a pre-authorization
 - **customer-credit_addanaccount_holder** — Add an account holder
 - **customer-credit_deleteanaccountholder** — Delete an account holder

@@ -11,7 +11,7 @@ const { values } = parseArgs({
 });
 
 const config = loadConfig();
-const httpClient = createHttpClient(config);
+const httpClient = createHttpClient(config, { serverUrl: "https://{accountName}.{environment}.com.br/api/do" });
 const server = createMcpServer({
   name: "vtex-vtex-do-api-mcp",
   version: "1.0.0",

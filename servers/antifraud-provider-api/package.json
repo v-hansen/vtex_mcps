@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/antifraud-provider-api",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "MCP server for VTEX Antifraud Provider Api",
   "type": "module",
   "main": "dist/index.js",

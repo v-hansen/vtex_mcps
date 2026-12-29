@@ -58,7 +58,7 @@ This server exposes 36 tool(s):
 - **orders_register_change** — Register modifications on order
 - **orders_add_log** — Add log in orders
 - **orders_invoice_notification** — Order invoice notification
-- **orders_updatepartialinvoice.send_tracking_number** — Update order's partial invoice (send tracking number)
+- **orders_updatepartialinvoice_send_tracking_number** — Update order's partial invoice (send tracking number)
 - **orders_update_tracking_status** — Update order tracking status
 - **orders_get_conversation** — Retrieve order conversation
 - **orders_get_paymenttransaction** — Retrieve payment transaction

@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/tracking-api",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP server for VTEX Tracking Api",
   "type": "module",
   "main": "dist/index.js",

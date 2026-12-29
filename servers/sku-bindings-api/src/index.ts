@@ -2,7 +2,7 @@ import { createMcpServer, loadConfig, createHttpClient } from "@vtex-mcp/shared"
 import { tools } from "./tools.js";
 
 const config = loadConfig();
-const httpClient = createHttpClient(config);
+const httpClient = createHttpClient(config, { serverUrl: "https://{accountName}.{environment}.com.br/api" });
 
 export const server = createMcpServer({
   name: "vtex-sku-bindings-api-mcp",
