@@ -108,7 +108,8 @@ function buildStringSchema(schema: JSONSchema): string {
 function buildObjectSchema(schema: JSONSchema): string {
   const properties = schema.properties as Record<string, JSONSchema> | undefined;
   if (!properties || Object.keys(properties).length === 0) {
-    return 'z.object({})';
+    // Free-form object: without passthrough, zod would silently drop every field
+    return 'z.object({}).passthrough()';
   }
 
   const requiredFields = new Set(
@@ -123,7 +124,10 @@ function buildObjectSchema(schema: JSONSchema): string {
     return `${safeKey(key)}: ${propCode}`;
   });
 
-  return `z.object({ ${entries.join(', ')} })`;
+  // "{fieldName}" is how the specs document "any field"
+  const hasPlaceholderKey = Object.keys(properties).some((key) => /^\{.*\}$/.test(key));
+  const passthrough = schema.additionalProperties || hasPlaceholderKey ? '.passthrough()' : '';
+  return `z.object({ ${entries.join(', ')} })${passthrough}`;
 }
 
 function buildArraySchema(schema: JSONSchema): string {

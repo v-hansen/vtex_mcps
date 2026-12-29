@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
-import { parseOpenApiSpec } from './parser.js';
-import { operationToTool } from './tool-generator.js';
+import { parseOpenApiSpec, parseServerUrl } from './parser.js';
+import { ensureUniqueNames, operationToTool } from './tool-generator.js';
 import { generatePackage } from './package-generator.js';
 
 const { values } = parseArgs({
@@ -35,12 +35,13 @@ if (!spec || !output || !name || !serverName) {
 const apiGroupPrefix = name.replace(/^@vtex-mcp\//, '').replace(/-api$/, '');
 
 const operations = await parseOpenApiSpec(spec);
-const tools = operations.map((op) => operationToTool(op, apiGroupPrefix));
+const tools = ensureUniqueNames(operations.map((op) => operationToTool(op, apiGroupPrefix)));
 
 await generatePackage({
   outputDir: output,
   packageName: name,
   serverName,
+  serverUrl: await parseServerUrl(spec),
   tools,
 });
 

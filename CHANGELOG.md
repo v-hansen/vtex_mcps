@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2]
+
+### Changed
+
+- Tool names only contain letters, digits, `_` and `-`, because some MCP clients reject anything else. Names that had `/`, `.` or parentheses changed, e.g. `inventory_create/update_dock` is now `inventory_create_update_dock`
+
+### Fixed
+
+- Pricing, Intelligent Search, Marketplace, Gift Card and other APIs were called on the wrong URL, because the generator ignored the `servers` of the OpenAPI specs
+- Free-form bodies, such as Master Data documents, were sent as `{}`
+- DELETE operations with a body were sent without it
+- API errors were always reported as status 500
+- `license-manager-api` had two tools with the same name
+
 ## [1.0.1]
 
 ### Fixed

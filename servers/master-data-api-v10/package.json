@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/master-data-api-v10",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP server for VTEX Master Data Api V10",
   "type": "module",
   "main": "dist/index.js",

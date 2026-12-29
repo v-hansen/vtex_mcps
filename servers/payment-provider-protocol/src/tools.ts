@@ -14,8 +14,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -43,8 +43,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
         throw new Error("Internal Server Error");
       }
     }
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -73,8 +73,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
         throw new Error("Not Implemented");
       }
     }
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -101,8 +101,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
         throw new Error("Internal Server Error");
       }
     }
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -131,8 +131,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
         throw new Error("Not Implemented");
       }
     }
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -141,7 +141,7 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
 },
     },
     {
-      name: "payment-provider-protocol_inbound_request(beta)",
+      name: "payment-provider-protocol_inbound_request_beta",
       description: "Inbound request (BETA)\nPOST /payments/{paymentId}/inbound/{action}",
       inputSchema: z.object({
   paymentId: z.string().describe("VTEX payment identifier."),
@@ -154,8 +154,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.post(url, params.body);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -175,8 +175,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.post(url, params.body);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -200,8 +200,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url, { params: queryParams });
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -225,8 +225,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.get(url, { params: queryParams });
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,

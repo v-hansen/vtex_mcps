@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/customer-credit-api",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "MCP server for VTEX Customer Credit Api",
   "type": "module",
   "main": "dist/index.js",

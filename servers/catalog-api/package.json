@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/catalog-api",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "MCP server for VTEX Catalog Api",
   "type": "module",
   "main": "dist/index.js",

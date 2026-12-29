@@ -1,5 +1,6 @@
 import SwaggerParser from '@apidevtools/swagger-parser';
 import type { OpenAPIV3 } from 'openapi-types';
+import { DEFAULT_SERVER_URL, normalizeServerUrl, removePathOverlap } from './server-url.js';
 
 // --- Exported Interfaces ---
 
@@ -34,6 +35,8 @@ export interface ParsedOperation {
   parameters: ParsedParameter[];
   requestBody?: ParsedRequestBody;
   responses: Record<string, ParsedResponse>;
+  /** Base URL for this operation, only when it differs from the one of the whole spec */
+  serverUrl?: string;
 }
 
 // --- Internal Helpers ---
@@ -138,6 +141,16 @@ function generateOperationId(method: string, path: string): string {
 // --- Main Export ---
 
 /**
+ * Returns the base URL declared by an OpenAPI spec, or undefined when it is
+ * the default one or can't be resolved from the server config.
+ */
+export async function parseServerUrl(specPath: string): Promise<string | undefined> {
+  const doc = (await SwaggerParser.parse(specPath)) as OpenAPIV3.Document;
+  const serverUrl = normalizeServerUrl(doc.servers?.[0]?.url);
+  return serverUrl === DEFAULT_SERVER_URL ? undefined : serverUrl;
+}
+
+/**
  * Parses an OpenAPI spec file, dereferences all $ref pointers,
  * and extracts all operations as ParsedOperation[].
  */
@@ -153,6 +166,7 @@ export async function parseOpenApiSpec(specPath: string): Promise<ParsedOperatio
 
   const operations: ParsedOperation[] = [];
   const paths = doc.paths ?? {};
+  const specServerUrl = normalizeServerUrl(doc.servers?.[0]?.url) ?? DEFAULT_SERVER_URL;
 
   for (const [path, pathItem] of Object.entries(paths)) {
     if (!pathItem) continue;
@@ -188,6 +202,12 @@ export async function parseOpenApiSpec(specPath: string): Promise<ParsedOperatio
 
       if (operation.description) {
         parsed.description = operation.description;
+      }
+
+      const ownServerUrl = normalizeServerUrl((operation.servers ?? pathItem.servers)?.[0]?.url);
+      if (ownServerUrl) {
+        const serverUrl = removePathOverlap(ownServerUrl, path);
+        if (serverUrl !== specServerUrl) parsed.serverUrl = serverUrl;
       }
 
       operations.push(parsed);

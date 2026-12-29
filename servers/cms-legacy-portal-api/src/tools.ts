@@ -5,7 +5,7 @@ import type { AxiosInstance } from "axios";
 export function tools(http: AxiosInstance): ToolDefinition[] {
   return [
     {
-      name: "cms-legacy-portal_changeentireaccount(allwebsites)",
+      name: "cms-legacy-portal_changeentireaccount_allwebsites",
       description: "Update all account's websites internet communication protocol\nPUT /api/catalog_system/pvt/virtualfolder/changeurischema/{protocol}",
       inputSchema: z.object({
   protocol: z.string().describe("Internet communication protocol, it can be `HTTP` or `HTTPS`.")
@@ -16,8 +16,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.put(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,
@@ -38,8 +38,8 @@ export function tools(http: AxiosInstance): ToolDefinition[] {
     const response = await http.put(url);
     return { content: [{ type: "text" as const, text: JSON.stringify(response.data, null, 2) }] };
   } catch (error: any) {
-    const message = error.response?.data?.message ?? error.message ?? "Unknown error";
-    const status = error.response?.status ?? 500;
+    const message = error.vtexMessage ?? error.response?.data?.message ?? error.message ?? "Unknown error";
+    const status = error.statusCode ?? error.response?.status ?? 500;
     return {
       content: [{ type: "text" as const, text: `VTEX API error ${status}: ${message}` }],
       isError: true,

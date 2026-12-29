@@ -11,7 +11,7 @@ const { values } = parseArgs({
 });
 
 const config = loadConfig();
-const httpClient = createHttpClient(config);
+const httpClient = createHttpClient(config, { serverUrl: "https://{accountName}.myvtex.com" });
 const server = createMcpServer({
   name: "vtex-headless-cms-api-mcp",
   version: "1.0.0",

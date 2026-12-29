@@ -52,11 +52,11 @@ This server exposes 10 tool(s):
 
 - **antifraud-provider_send_antifraud_pre_analysis_data** — Send anti-fraud pre-analysis data (optional)
 - **antifraud-provider_send_antifraud_data** — Send anti-fraud data
-- **antifraud-provider_update_antifraud_transactions(optional)** — Update anti-fraud transactions (optional)
+- **antifraud-provider_update_antifraud_transactions_optional** — Update anti-fraud transactions (optional)
 - **antifraud-provider_manifest** — List anti-fraud provider manifest
 - **antifraud-provider_get_antifraud_status** — Get anti-fraud status
-- **antifraud-provider_stop_antifraud_analysis(optional)** — Stop anti-fraud analysis (optional)
-- **antifraud-provider_1.retrieve_token** — 1. Retrieve token
-- **antifraud-provider_2.redirect** — 2. Redirect
-- **antifraud-provider_3.returnto_vtex** — 3. Return to VTEX
-- **antifraud-provider_4.get_credentials** — 4. Get credentials
+- **antifraud-provider_stop_antifraud_analysis_optional** — Stop anti-fraud analysis (optional)
+- **antifraud-provider_1_retrieve_token** — 1. Retrieve token
+- **antifraud-provider_2_redirect** — 2. Redirect
+- **antifraud-provider_3_returnto_vtex** — 3. Return to VTEX
+- **antifraud-provider_4_get_credentials** — 4. Get credentials

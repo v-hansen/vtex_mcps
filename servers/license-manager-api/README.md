@@ -56,7 +56,7 @@ This server exposes 14 tool(s):
 - **license-manager_get_list_users** — Get list of users
 - **license-manager_put_rolesin_user** — Add roles to user or API Key
 - **license-manager_get_rolesby_user** — Get roles by user ID or API Key
-- **license-manager_get_rolesby_user** — Get user information by user email
+- **license-manager_get_rolesby_user_2** — Get user information by user email
 - **license-manager_remove_rolefrom_user** — Remove role from user or API Key
 - **license-manager_get_list_roles** — Get list of roles
 - **license-manager_createnewappkey** — Create new API Key

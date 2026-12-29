@@ -5,6 +5,7 @@
 
 export {
   parseOpenApiSpec,
+  parseServerUrl,
   type ParsedOperation,
   type ParsedParameter,
   type ParsedRequestBody,

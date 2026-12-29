@@ -77,7 +77,7 @@ This server exposes 31 tool(s):
 - **promotions-and-taxes_pricebycontext** — Get price by context
 - **promotions-and-taxes_pricebysku_idandtrade_policy** — Get price by SKU ID and trade policy
 - **promotions-and-taxes_saveprice** — Save price
-- **promotions-and-taxes_calculatediscountsandtaxes(bundles)** — Calculate discounts and taxes bundles
+- **promotions-and-taxes_calculatediscountsandtaxes_bundles** — Calculate discounts and taxes bundles
 - **promotions-and-taxes_getcampaignconfiguration** — Get campaign audience configuration
 - **promotions-and-taxes_getcampaignaudiences** — Get all campaign audiences
 - **promotions-and-taxes_setcampaignconfiguration** — Create campaign audience

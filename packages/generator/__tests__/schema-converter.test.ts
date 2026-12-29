@@ -97,7 +97,7 @@ describe('jsonSchemaToZod', () => {
   });
 
   it('handles empty object (no properties)', () => {
-    expect(jsonSchemaToZod({ type: 'object' })).toBe('z.object({})');
+    expect(jsonSchemaToZod({ type: 'object' })).toBe('z.object({}).passthrough()');
   });
 
   it('handles array without items', () => {

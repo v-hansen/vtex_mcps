@@ -55,18 +55,18 @@ This server exposes 55 tool(s):
 - **pickup-points_put_api_logistics_pvt_shipping_policies_by_id** — Update shipping policy by ID
 - **pickup-points_get_api_logistics_pvt_shipping_policies** — List shipping policies
 - **pickup-points_post_api_logistics_pvt_shipping_policies** — Create shipping policy
-- **pickup-points_create/update_freight_values** — Create or update freight values
+- **pickup-points_create_update_freight_values** — Create or update freight values
 - **pickup-points_freight_values** — List freight values
 - **pickup-points_retrieve_blocked_delivery_windows** — Retrieve blocked delivery windows
 - **pickup-points_add_blocked_delivery_windows** — Add blocked delivery windows
 - **pickup-points_remove_blocked_delivery_windows** — Remove blocked delivery windows
-- **pickup-points_create/update_dock** — Create or update dock
+- **pickup-points_create_update_dock** — Create or update dock
 - **pickup-points_all_docks** — List all docks
 - **pickup-points_dock_by_id** — List dock by ID
 - **pickup-points_dock** — Delete dock
 - **pickup-points_activate_dock** — Activate dock
 - **pickup-points_deactivate_dock** — Deactivate dock
-- **pickup-points_create/update_warehouse** — Create or update warehouse
+- **pickup-points_create_update_warehouse** — Create or update warehouse
 - **pickup-points_all_warehouses** — List all warehouses
 - **pickup-points_warehouse_by_id** — List warehouse by ID
 - **pickup-points_remove_warehouse** — Remove warehouse
@@ -83,7 +83,7 @@ This server exposes 55 tool(s):
 - **pickup-points_get_supply_lots** — List supply lots
 - **pickup-points_save_supply_lot** — Save supply lot
 - **pickup-points_transfer_supply_lot** — Transfer supply lot
-- **pickup-points_create/update_holiday** — Create or update holiday
+- **pickup-points_create_update_holiday** — Create or update holiday
 - **pickup-points_holiday_by_id** — List holiday by ID
 - **pickup-points_holiday** — Delete holiday
 - **pickup-points_all_holidays** — List all holidays

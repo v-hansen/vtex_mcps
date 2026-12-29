@@ -11,7 +11,7 @@ const { values } = parseArgs({
 });
 
 const config = loadConfig();
-const httpClient = createHttpClient(config);
+const httpClient = createHttpClient(config, { serverUrl: "https://app.io.vtex.com" });
 const server = createMcpServer({
   name: "vtex-shipping-network-api-mcp",
   version: "1.0.0",

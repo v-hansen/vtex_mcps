@@ -2,7 +2,7 @@ import { createMcpServer, loadConfig, createHttpClient } from "@vtex-mcp/shared"
 import { tools } from "./tools.js";
 
 const config = loadConfig();
-const httpClient = createHttpClient(config);
+const httpClient = createHttpClient(config, { serverUrl: "https://app.io.vtex.com" });
 
 export const server = createMcpServer({
   name: "vtex-shipping-network-api-mcp",

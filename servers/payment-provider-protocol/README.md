@@ -55,7 +55,7 @@ This server exposes 9 tool(s):
 - **payment-provider-protocol_cancel_payment** — Cancel payment
 - **payment-provider-protocol_settle_payment** — Settle payment
 - **payment-provider-protocol_refund_payment** — Refund payment
-- **payment-provider-protocol_inbound_request(beta)** — Inbound request (BETA)
+- **payment-provider-protocol_inbound_request_beta** — Inbound request (BETA)
 - **payment-provider-protocol_create_authorization_token** — Create authorization token
 - **payment-provider-protocol_provider_authentication** — Provider authentication
 - **payment-provider-protocol_get_credentials** — Get credentials

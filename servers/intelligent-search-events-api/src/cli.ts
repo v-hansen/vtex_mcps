@@ -11,7 +11,7 @@ const { values } = parseArgs({
 });
 
 const config = loadConfig();
-const httpClient = createHttpClient(config);
+const httpClient = createHttpClient(config, { serverUrl: "https://sp.vtex.com/event-api/v1/{accountName}" });
 const server = createMcpServer({
   name: "vtex-intelligent-search-events-api-mcp",
   version: "1.0.0",

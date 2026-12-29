@@ -1,22 +1,40 @@
 import axios, { type AxiosInstance, type InternalAxiosRequestConfig, type AxiosError } from 'axios';
 import type { VtexConfig } from './config.js';
 
+/** Default base URL template, used by most VTEX APIs. */
+const DEFAULT_SERVER_URL = 'https://{accountName}.{environment}.com.br';
+
+/** Replaces the `{accountName}` and `{environment}` placeholders of a base URL template. */
+function resolveServerUrl(template: string, config: VtexConfig): string {
+  return template
+    .replace('{accountName}', config.accountName)
+    .replace('{environment}', config.environment);
+}
+
 /**
  * Creates a pre-configured Axios HTTP client for VTEX API requests.
  *
- * - baseURL: https://{accountName}.{environment}.com.br
+ * - baseURL: https://{accountName}.{environment}.com.br, unless `options.serverUrl` is set
+ *   (some APIs live elsewhere, e.g. https://api.vtex.com/{accountName})
+ * - A request can override it with `baseURL`, using the same placeholders
  * - 30s default timeout
  * - Auth headers injected via request interceptor
  * - Error normalization via response interceptor
  */
-export function createHttpClient(config: VtexConfig): AxiosInstance {
+export function createHttpClient(
+  config: VtexConfig,
+  options: { serverUrl?: string } = {},
+): AxiosInstance {
   const client = axios.create({
-    baseURL: `https://${config.accountName}.${config.environment}.com.br`,
+    baseURL: resolveServerUrl(options.serverUrl ?? DEFAULT_SERVER_URL, config),
     timeout: 30_000,
   });
 
   // Request interceptor: inject authentication headers
   client.interceptors.request.use((reqConfig: InternalAxiosRequestConfig) => {
+    if (reqConfig.baseURL) {
+      reqConfig.baseURL = resolveServerUrl(reqConfig.baseURL, config);
+    }
     if (config.appKey && config.appToken) {
       reqConfig.headers.set('X-VTEX-API-AppKey', config.appKey);
       reqConfig.headers.set('X-VTEX-API-AppToken', config.appToken);

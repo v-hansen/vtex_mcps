@@ -62,11 +62,11 @@ This server exposes 25 tool(s):
 - **payments_rule** — Delete payment rule by ID
 - **payments_available_payment_methods** — List all available payment methods
 - **payments_get_card_token_by_id** — Get card data
-- **payments_1.createanewtransaction** — Start a new transaction
-- **payments_2.send_payments_public** — Send payments information
-- **payments_3.send_additional_data** — Send additional data
-- **payments_3.1_update_additional_data** — Update additional data (optional)
-- **payments_4.doauthorization** — Authorize new transaction
+- **payments_1_createanewtransaction** — Start a new transaction
+- **payments_2_send_payments_public** — Send payments information
+- **payments_3_send_additional_data** — Send additional data
+- **payments_3_1_update_additional_data** — Update additional data (optional)
+- **payments_4_doauthorization** — Authorize new transaction
 - **payments_transaction_details** — Get transaction details
 - **payments_payment_details** — Get payment details
 - **payments_transaction_settlement_details** — Get transaction settlement details

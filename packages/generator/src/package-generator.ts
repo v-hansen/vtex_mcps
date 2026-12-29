@@ -9,6 +9,8 @@ export interface PackageGeneratorOptions {
   outputDir: string;
   packageName: string;
   serverName: string;
+  /** Base URL template from the spec, when it isn't the default VTEX one */
+  serverUrl?: string;
   tools: GeneratedTool[];
 }
 
@@ -63,6 +65,11 @@ function generateToolsFile(options: PackageGeneratorOptions): string {
   ].join('\n');
 }
 
+function generateHttpClientLine({ serverUrl }: PackageGeneratorOptions): string {
+  const options = serverUrl ? `, { serverUrl: ${JSON.stringify(serverUrl)} }` : '';
+  return `const httpClient = createHttpClient(config${options});`;
+}
+
 function generateIndexFile(options: PackageGeneratorOptions): string {
   const { serverName, packageName } = options;
   const serverSlug = packageName.replace('@vtex-mcp/', '');
@@ -72,7 +79,7 @@ function generateIndexFile(options: PackageGeneratorOptions): string {
     'import { tools } from "./tools.js";',
     '',
     'const config = loadConfig();',
-    'const httpClient = createHttpClient(config);',
+    generateHttpClientLine(options),
     '',
     'export const server = createMcpServer({',
     `  name: "vtex-${serverSlug}-mcp",`,
@@ -103,7 +110,7 @@ function generateCliFile(options: PackageGeneratorOptions): string {
     '});',
     '',
     'const config = loadConfig();',
-    'const httpClient = createHttpClient(config);',
+    generateHttpClientLine(options),
     'const server = createMcpServer({',
     `  name: "vtex-${serverSlug}-mcp",`,
     '  version: "1.0.0",',

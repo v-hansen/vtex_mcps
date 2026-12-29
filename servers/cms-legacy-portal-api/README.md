@@ -50,5 +50,5 @@ npx @vtex-mcp/cms-legacy-portal-api --transport http --port 3000
 
 This server exposes 2 tool(s):
 
-- **cms-legacy-portal_changeentireaccount(allwebsites)** — Update all account's websites internet communication protocol
+- **cms-legacy-portal_changeentireaccount_allwebsites** — Update all account's websites internet communication protocol
 - **cms-legacy-portal_changespecificwebsite** — Update specific website comunication protocol
