@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/rates-and-benefits-api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server for VTEX Rates And Benefits Api",
   "type": "module",
   "main": "dist/index.js",

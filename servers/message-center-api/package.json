@@ -1,6 +1,6 @@
 {
   "name": "@vtex-mcp/message-center-api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server for VTEX Message Center Api",
   "type": "module",
   "main": "dist/index.js",
